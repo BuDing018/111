@@ -1,0 +1,13 @@
+﻿逐帧号 · 云海环线　2026.12.16
+
+体验请先解压，进入“01 当前版本”，用浏览器打开 HTML。此文件内含所需资源，可以离线试车。设计记录提供 Word 和 PDF 两种格式。早期试车视频位于“04 历史版本 / 01 蒸汽列车初版”。
+
+继续编辑网页
+在装有 Node.js 和 npm 的电脑上进入“03 编辑源码 / islands”。运行 npm ci 安装锁定版本的依赖，再运行 npm run build。输出为该目录下 dist 内的 HTML。首次安装依赖需要联网。
+修改地形、建筑或轨道可从 coast.mjs、route.mjs 开始。若直接修改 main.js、end.js 或 base.html，运行 npm run build 即可。
+如果从 lagoon.js、controls.js 或 surface.css 修改，先在 islands 目录运行 python -X utf8 assemble.py 和 python -X utf8 compose.py，再构建。此操作会由 edition3 模板重新生成 main.js、end.js 和 base.html，请先备份对这些文件的直接编辑。
+
+继续编辑模型
+可直接打开交付的 .blend 并另存修改版。若从代码重建，进入源码 islands 目录，依次运行 npm ci、npm run build、node bake_world.mjs，再用 Blender 4.3.2 运行 blender -b --python-exit-code 1 -P makeblend.py。需要让终端可以找到 blender 可执行程序，生成结果位于 dist。网页模型由源码构建，直接编辑 Blender 文件后，两者的修改需要手动同步。
+
+整圈行驶、七个视角、移动水面与瀑布都在当前网页可体验。短剧内容和拿起胶片后的播放流程属于后续设计。

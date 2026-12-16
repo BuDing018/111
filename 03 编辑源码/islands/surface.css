@@ -1,0 +1,18 @@
+#veil{background:linear-gradient(#f3fbff,#fffdf2 60%,#edfaff);pointer-events:none;position:fixed;inset:0;opacity:0}body.dusk #veil{background:#8294ab}
+#brand small{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:11px;letter-spacing:3px}
+#stations{position:relative}#stop,#dive{padding:0 17px;height:41px}#dive{background:#193b46;color:#ffedc1;border:1px solid #fff6ca69}#stop svg{width:16px}#stop .chev{width:13px}
+#places{position:absolute;bottom:53px;padding:8px;border-radius:18px;width:151px;box-shadow:0 8px 27px #0d324229}
+#places button{justify-content:flex-start;text-align:left;width:100%;height:35px;padding-left:10px;gap:14px;border-radius:14px}
+#places small{font-family:Georgia;font-size:11px;letter-spacing:1px;opacity:.61}
+#places .here{background:#193844;color:#fff3d6}
+#cloud.disabled{opacity:.52}
+#optics #orbit{width:41px;padding:0}
+#brand{filter:drop-shadow(0 1px 4px #f6fbf87a)}
+@media(max-width:1170px){#nav button{padding:0 12px}#nav svg{display:none}}
+@media(max-width:880px){#stop{padding:0 10px}#nav button{padding:0 8px}}
+@media(max-width:804px){#stop,#dive,#optics #orbit{height:35px}#optics #orbit{width:35px}#dive{padding:0 11px}#nav button{padding:0 3px}}
+@media(max-width:565px){#full{display:none}#opts{gap:4px;right:9px}#opts #cloud{position:fixed;top:66px;right:9px}#opts #dive{padding:0 10px;gap:3px;font-size:12px}#opts #dive svg{width:14px}#brand #logo{width:57px}#brand small{font-size:9px;letter-spacing:1px}#places{bottom:44px}}
+@media(max-width:366px){#brand{left:6px}#opts #dive svg{display:none}#opts #clean{position:fixed;top:66px;right:49px}}
+@media(max-height:500px){#nav button{padding:0 6px}#stop,#dive,#optics #orbit{height:35px}#places{max-height:65vh;overflow:auto}#optics #orbit{width:35px}}
+@media(max-height:500px) and (max-width:695px){#optics #zoom,#optics #orbit,#stop .chev,#stop svg{display:none}#stop{font-size:10px;padding:0 5px}#nav button{padding:0 4px}}
+</style>

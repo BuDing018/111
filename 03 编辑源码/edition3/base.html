@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>逐帧号 · 蒸汽电影列车 · 精装版 · 窗帘修正</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;color:#162f3b;background:linear-gradient(#98b7d9,#fff3db);overflow:hidden;user-select:none;-webkit-user-select:none;--edge:clamp(18px,3.1vw,58px);--ink:#172f3c;--paper:rgba(255,249,233,.88);--rim:rgba(255,255,255,.8);--soft:#18405620}
+body.dusk{--ink:#ffefd4;--paper:rgba(20,33,47,.85);--rim:#fce7c72e;--soft:#ffdfa326}
+html,body,#train{height:100%;width:100%;overscroll-behavior:none}#train{display:block;position:fixed;inset:0;cursor:grab;touch-action:none}#train:active{cursor:grabbing}button{font-family:inherit;line-height:1;letter-spacing:.04em;padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:inherit;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .23s,color .23s,box-shadow .23s}button:focus-visible{outline:2px solid #f4a62c;outline-offset:4px}
+svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.corner{position:fixed;top:max(27px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
+#brand{left:var(--edge);flex-direction:column;gap:5px;pointer-events:none;color:var(--ink)}
+#brand #logo{width:93px;height:46.5px;display:block}#brand small{letter-spacing:.58em;padding-left:.58em;font:11px Georgia,serif;letter-spacing:.58em}
+.inside #brand{opacity:0}
+#opts{right:var(--edge)}
+.paper{background:var(--paper);color:var(--ink);border:1px solid var(--rim);box-shadow:0 5px 20px #232a3a17,0 1px 4px #232a3a0c;backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);border-radius:100px}
+button.dot{height:41px;width:41px}
+@media (hover:hover){button.dot:hover,.paper button:not(.sel):not(.enabled):hover{background:#f3d99e;color:#172f3c}button.dot:hover{border-color:#ffefcc}}
+button.enabled,button.sel{color:#fff0cc;background:#193844;box-shadow:inset 0 0 0 1px #ecd2984a,0 2px 5px #0e293424}
+body.dusk button.sel,body.dusk button.enabled{background:#f8ddab;color:#3a251e}
+#ride{display:flex;align-items:center;padding:4px}
+#ride button{height:31px;border-radius:20px;padding:0 12px}
+#ride button svg{width:15px;height:15px}
+#ride #speed{box-shadow:none;border-left:1px solid var(--soft);border-radius:16px;font:14px Georgia;width:51px;font-variant-numeric:tabular-nums}
+.dock{position:fixed;bottom:max(29px,env(safe-area-inset-bottom));left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.dock>*{pointer-events:auto}#nav{display:flex;align-items:center;padding:5px;gap:1px;position:absolute;left:50%;transform:translateX(-50%)}
+#nav button{height:41px;padding:0 clamp(11px,1.26vw,24px);border-radius:40px;font-weight:500}
+#nav svg{width:17px;height:17px}#optics{display:flex;gap:5px}#zoom{display:flex;align-items:center;padding:2px}
+#zoom button{width:36px;height:35px;border-radius:100px}
+#orbit{border-radius:50px;padding:0 14px;height:41px}#zoom svg{width:17px}
+#hud{transition:opacity .3s;position:fixed;inset:0;pointer-events:none}
+#hud button,#hud .paper{pointer-events:auto}
+.hide #hud{opacity:0;visibility:hidden;pointer-events:none}.hide #hud *{pointer-events:none}
+#help{position:fixed;bottom:99px;left:50%;transform:translateX(-50%);pointer-events:none;color:var(--ink);display:flex;gap:9px;align-items:center;white-space:nowrap;font-size:12px;letter-spacing:.09em;transition:opacity .35s;text-shadow:0 1px 6px #ffffffe0}
+#help svg{width:16px;height:16px}.inside #help,.dusk #help{background:#15253598;border-radius:18px;padding:7px 14px;color:#fff3d9;text-shadow:none}
+#curtain,#loading{position:fixed;inset:0;background:#14232d;z-index:4;pointer-events:none;opacity:0;transition:opacity .2s}#loading{opacity:1;display:grid;place-content:center;background:linear-gradient(162deg,#b8d7e5,#fff5df 66%,#fde3ce);color:#152b39;letter-spacing:5px;font-size:13px;text-align:center;transition:opacity .6s}#loading svg{animation:breathe 1.4s infinite ease-in-out;margin:0 auto 16px;width:50px;height:50px}
+@keyframes breathe{50%{transform:scale(.87);opacity:.55}}
+#poster{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+.warn{position:fixed;left:50%;width:max-content;max-width:92vw;transform:translateX(-50%);bottom:20px;z-index:7;font-size:14px;text-align:center;padding:12px 18px;line-height:1.6;border-radius:18px;background:#fff7e4;color:#162e3a}
+@media(max-width:1090px){#nav button{padding:0 12px}#nav svg{display:none}#orbit span{display:none}#orbit{width:41px;padding:0}}
+@media(max-width:804px){
+.corner{top:max(18px,env(safe-area-inset-top));gap:6px}#brand #logo{width:68px;height:34px}#brand small{font-size:9px}#opts{right:14px}
+button.dot,#orbit{height:35px;width:35px}#ride button{height:25px;padding:0 9px;font-size:12px}#ride #speed{width:40px;font-size:12px}#ride{padding:4px 3px}
+svg{height:17px;width:17px}#zoom button{height:30px;width:31px}#optics{gap:6px}
+.dock{bottom:max(79px,calc(65px + env(safe-area-inset-bottom)))}#nav{top:calc(100% + 11px);height:47px;gap:0;width:min(100%,485px);padding:3px;justify-content:space-between}#nav button{font-size:12px;padding:0 4px;height:39px;flex:1}#nav button:nth-child(4),#nav button:nth-child(6){flex:1.36}
+#help{bottom:131px;font-size:11px}body{--edge:14px}}
+@media(max-height:500px){.corner{top:12px}.dock{bottom:11px}#help{display:none}#brand #logo{width:60px;height:30px}#brand small{display:none}
+#nav{top:auto;width:auto;padding:3px;height:38px}#nav button{font-size:11px;height:30px;padding:0 9px}#zoom button{height:30px;width:30px}#orbit,button.dot{height:35px;width:35px}
+#ride button{height:26px}body{--edge:14px}}
+@media(max-width:350px){#full{display:none}#nav button{padding:0 2px;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<canvas id="train" aria-label="逐帧号三维列车模型，拖动旋转，滚轮缩放"></canvas>
+<img id="poster" alt="逐帧号蒸汽电影列车 · 精装版 · 窗帘修正的实际模型预览">
+<div id="hud">
+<div class="corner" id="brand"><canvas id="logo" width="600" height="300" aria-label="逐帧号"></canvas><small>DZH</small></div>
+<div class="corner" id="opts">
+<div class="paper" id="ride"><button id="run" title="试车或停下 · 空格"></button><button id="speed" title="切换试车速度" aria-label="切换试车速度">1×</button></div>
+<button id="mood" class="paper dot" title="切换晨光与暮色" aria-label="切换晨光与暮色"></button>
+<button id="clean" class="paper dot" title="纯净模式 · 单击恢复" aria-label="隐藏界面"></button>
+<button id="full" class="paper dot" title="全屏" aria-label="切换全屏"></button>
+</div>
+<div class="dock">
+<button id="orbit" class="paper" title="自动环视" aria-label="自动环视"></button>
+<nav id="nav" class="paper" aria-label="切换参观视角"></nav>
+<div id="optics"><div id="zoom" class="paper"><button id="minus" aria-label="缩小" title="缩小"></button><button id="plus" aria-label="放大" title="放大"></button></div><button id="reset" class="paper dot" title="重置视角" aria-label="重置视角"></button></div>
+</div></div>
+<div id="help" aria-live="polite"></div><div id="curtain"></div>
+<div id="loading"><div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="2"/><circle cx="20" cy="10" r="3.3"/><circle cx="29.5" cy="17" r="3.3"/><circle cx="26" cy="28" r="3.3"/><circle cx="14" cy="28" r="3.3"/><circle cx="10.5" cy="17" r="3.3"/></svg><span>逐帧号</span></div></div>
+<script>
+const renderPhoto='data:image/jpeg;base64,__POSTER__';
+const cover=document.getElementById('loading');cover.style.backgroundImage='url('+renderPhoto+')';cover.style.backgroundSize='contain';cover.style.backgroundRepeat='no-repeat';cover.style.backgroundPosition='center';cover.style.alignContent='end';cover.style.paddingBottom='3.4vh';cover.querySelector('div').style='background:#fff9eced;padding:8px 14px;border-radius:25px;display:flex;align-items:center;letter-spacing:2px;font-size:12px';cover.querySelector('span').textContent='正在装配逐帧号';cover.querySelector('svg').style='width:19px;height:19px;margin:0 8px 0 0';
+function noGL(){document.getElementById('loading').style.display="none";document.getElementById("hud").style.visibility="hidden";let poster=document.getElementById("poster");poster.src=renderPhoto;poster.style.display="block";let msg=document.createElement('div');msg.className='warn';msg.innerText="当前为静态预览。请下载网页，用支持 WebGL 2 的浏览器打开。";document.body.appendChild(msg)}
+window.addEventListener('error',()=>{if(document.getElementById('loading').style.opacity!=='0')noGL()},{once:true});
+</script>
+<script>__CODE__</script><!--
+Noto Serif CJK SC glyphs
+Copyright 2010-2012 Google Corporation
+
+ 
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ 
+ .
+ PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate worldwide
+ development of collaborative font projects, to support the font
+ creation efforts of academic and linguistic communities, and to provide
+ a free and open framework in which fonts may be shared and improved in
+ partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves. The
+ fonts, including any derivative works, can be bundled, embedded,
+ redistributed and/or sold with any software provided that any reserved
+ names are not used by derivative works. The fonts and derivatives,
+ however, cannot be released under any other type of license. The
+ requirement for fonts to remain under this license does not apply to
+ any document created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ "Font Software" refers to the set of files released by the Copyright
+ Holder(s) under this license and clearly marked as such. This may
+ include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such after the
+ copyright statement(s).
+ .
+ "Original Version" refers to the collection of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative made by adding to,
+ deleting, or substituting -- in part or in whole -- any of the
+ components of the Original Version, by changing formats or by porting
+ the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer, technical writer
+ or other person who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of the Font Software, to use, study, copy, merge, embed, modify,
+ redistribute, and sell modified and unmodified copies of the Font
+ Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components, in
+ Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled,
+ redistributed and/or sold with any software, provided that each copy
+ contains the above copyright notice and this license. These can be
+ included either as stand-alone text files, human-readable headers or
+ in the appropriate machine-readable metadata fields within text or
+ binary files as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font
+ Name(s) unless explicit written permission is granted by the
+ corresponding Copyright Holder. This restriction only applies to the
+ primary font name as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+ Software shall not be used to promote, endorse or advertise any
+ Modified Version, except to acknowledge the contribution(s) of the
+ Copyright Holder(s) and the Author(s) or with their explicit written
+ permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole, must
+ be distributed entirely under this license, and must not be distributed
+ under any other license. The requirement for fonts to remain under this
+ license does not apply to any document created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void if any of the above conditions are
+ not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+ OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body></html>
